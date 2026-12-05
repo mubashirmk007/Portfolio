@@ -16,10 +16,10 @@ Fonts: Syne (display) and Inter (body) via @fontsource, no network fetch at buil
 
 ## contact form (Web3Forms)
 1. get a free access key at https://web3forms.com for mubashirmk007@gmail.com
-2. add env var `WEB3FORMS_ACCESS_KEY` (locally in `.env.local`, on Vercel under Settings > Environment Variables)
+2. add env var `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (locally in `.env.local`, on Vercel under Settings > Environment Variables)
 3. redeploy. until set, the form shows an email fallback.
 
 ## deploy on vercel
 1. push this folder to a GitHub repo
 2. vercel.com/new > import the repo > Deploy (framework auto-detected, no settings to change)
-3. add `WEB3FORMS_ACCESS_KEY`, redeploy
+3. add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`, redeploy

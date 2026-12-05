@@ -23,22 +23,38 @@ export default function ContactForm() {
       company: String(data.get("company") ?? ""),
     };
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus("not_configured");
+      return;
+    }
+    if (payload.company.trim() !== "") {
+      setStatus("sent"); // honeypot filled: pretend success
+      return;
+    }
+
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/contact", {
+      // Web3Forms free plan only accepts browser submissions; the access key is public by design.
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio message from ${payload.name}`,
+          from_name: "Portfolio contact form",
+          name: payload.name,
+          email: payload.email,
+          message: payload.message,
+        }),
       });
-      const body = await res.json().catch(() => ({}));
-      if (res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (res.ok && body.success) {
         setStatus("sent");
         form.reset();
-      } else if (body?.error === "not_configured") {
-        setStatus("not_configured");
       } else {
-        setError(typeof body?.error === "string" && body.error.length < 140 ? body.error : "");
+        setError(typeof body.message === "string" && body.message.length < 140 ? body.message : "");
         setStatus("error");
       }
     } catch {
