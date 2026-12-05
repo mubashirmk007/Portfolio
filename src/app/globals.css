@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #000;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void font-sans text-white antialiased;
+    overflow-x: clip;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: #8b7cff;
+    color: #000;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b9b0ff;
+    outline-offset: 3px;
+  }
+
+  /* Violet glow bleeding in from the right edge, as in the reference. */
+  body::before {
+    content: "";
+    position: fixed;
+    right: -14vw;
+    top: 28%;
+    width: 30vw;
+    height: 52vh;
+    background: radial-gradient(closest-side, rgba(109, 74, 255, 0.38), transparent);
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-display text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-fog;
+  }
+
+  .ghost-border {
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
