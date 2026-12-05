@@ -9,7 +9,7 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/mubshir-m-k-627183213",
   github: "https://github.com/mubashirmk007",
   githubLabel: "github.com/mubashirmk007",
-  resume: "/Mubshir_M_K_Resume.pdf",
+  resume: "/Mubshir_M_K_Resume_FSD.pdf",
   certificate: "https://lnkd.in/p/gRwghKWw",
 };
 

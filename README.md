@@ -10,7 +10,7 @@ npm run build && npm start
 ```
 
 ## edit content
-All text lives in `src/data/content.ts` (profile, about, whatIDo, timeline, projects, sphereLabels). Resume PDF: `public/Mubshir_M_K_Resume.pdf`.
+All text lives in `src/data/content.ts` (profile, about, whatIDo, timeline, projects, sphereLabels). Resume PDF: `public/Mubshir_M_K_Resume_FSD.pdf (path set in `profile.resume`)`.
 Fonts: Syne (display) and Inter (body) via @fontsource, no network fetch at build.
 3D is procedural (no model files). Character: `src/components/three/Character.tsx`.
 
